@@ -1,0 +1,13 @@
+# Synthetic values. Both blocks deliberately share the same keys.
+image:
+  repository: "registry.example.invalid/workshop/petclinic"
+  digest: "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  tag: "cccccccccccccccccccccccccccccccccccccccc"
+  pullPolicy: IfNotPresent
+example:
+  repository: old
+  digest: ""
+  tag: old
+database:
+  name: demo
+  initialize: false

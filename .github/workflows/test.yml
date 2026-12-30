@@ -1,0 +1,39 @@
+name: Check image promotion
+'on':
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.10'
+          - os: ubuntu-latest
+            python: '3.12'
+          - os: windows-latest
+            python: '3.14'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install PyYAML
+        run: 'python -m pip install --only-binary=:all: --no-deps -r requirements.txt'
+      - name: Preview the change
+        run: python -B demo.py
+      - name: Verify the second run and restore the fixture
+        run: python -B demo.py --rehearse
+      - name: Run the tests, including the missing image case
+        run: python -B -m unittest -v
